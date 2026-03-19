@@ -10,146 +10,165 @@ using UsuariosAPI.Data;
 
 namespace UsuariosAPI.Migrations
 {
+    // [DbContext]: Atributo que vincula este archivo de captura (Snapshot) con tu clase de contexto 'AppDbContext'.
+    // 'partial class ... ModelSnapshot': Es una representación del modelo actual de la base de datos en código C#.
+    // Sirve para que Entity Framework sepa cómo está la base de datos sin tener que consultarla físicamente.
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
     {
+        // 'BuildModel': Método principal encargado de construir la estructura de todas las tablas y sus relaciones.
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
+            // Directiva para ignorar advertencias de versiones obsoletas durante la generación automática.
 #pragma warning disable 612, 618
             modelBuilder
+                // .HasAnnotation: Define metadatos globales, como la versión del software y la longitud máxima de nombres en SQL.
                 .HasAnnotation("ProductVersion", "8.0.24")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
+            // Indica que se usarán columnas de identidad (autoincrementales) compatibles con SQL Server.
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            // Mapeo de la entidad 'Categoria' a la base de datos.
             modelBuilder.Entity("UsuariosAPI.Models.Categoria", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                // Define la propiedad 'Id' como autoincremental generada al insertar.
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                // Define 'Nombre' como obligatorio (IsRequired) y de tipo texto.
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                // Define la Llave Primaria (Key) de la tabla.
+                b.HasKey("Id");
 
-                    b.ToTable("Categorias");
-                });
+                // Nombre de la tabla física en SQL.
+                b.ToTable("Categorias");
+            });
 
+            // Mapeo de la entidad 'Producto' con sus propiedades y tipos de datos.
             modelBuilder.Entity("UsuariosAPI.Models.Producto", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("IdCategoria")
-                        .HasColumnType("int");
+                b.Property<int>("IdCategoria")
+                    .HasColumnType("int");
 
-                    b.Property<int>("IdProveedor")
-                        .HasColumnType("int");
+                b.Property<int>("IdProveedor")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Precio")
-                        .HasColumnType("decimal(18,2)");
+                b.Property<decimal>("Precio")
+                    .HasColumnType("decimal(18,2)"); // Precisión decimal para dinero.
 
-                    b.Property<int>("Stock")
-                        .HasColumnType("int");
+                b.Property<int>("Stock")
+                    .HasColumnType("int");
 
-                    b.HasKey("Id");
+                b.HasKey("Id");
 
-                    b.HasIndex("IdCategoria");
+                // .HasIndex: Crea índices en las llaves foráneas para mejorar la velocidad de búsqueda.
+                b.HasIndex("IdCategoria");
+                b.HasIndex("IdProveedor");
 
-                    b.HasIndex("IdProveedor");
+                b.ToTable("Productos");
+            });
 
-                    b.ToTable("Productos");
-                });
-
+            // Mapeo de la entidad 'Proveedor'.
             modelBuilder.Entity("UsuariosAPI.Models.Proveedor", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Contacto")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Contacto")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                b.HasKey("Id");
 
-                    b.ToTable("Proveedores");
-                });
+                b.ToTable("Proveedores");
+            });
 
+            // Mapeo de la entidad 'Usuario' con restricciones de longitud.
             modelBuilder.Entity("UsuariosAPI.Models.Usuario", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Correo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Correo")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("FechaNacimiento")
-                        .HasColumnType("datetime2");
+                b.Property<DateTime>("FechaNacimiento")
+                    .HasColumnType("datetime2");
 
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasMaxLength(100) // Restricción de longitud de caracteres.
+                    .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("Password")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                b.Property<string>("Password")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                b.HasKey("Id");
 
-                    b.ToTable("Usuarios");
-                });
+                b.ToTable("Usuarios");
+            });
 
+            // Sección de Relaciones (Foreign Keys / Llaves Foráneas).
             modelBuilder.Entity("UsuariosAPI.Models.Producto", b =>
-                {
-                    b.HasOne("UsuariosAPI.Models.Categoria", "Categoria")
-                        .WithMany("Productos")
-                        .HasForeignKey("IdCategoria")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+            {
+                // 'HasOne/WithMany': Define que un Producto tiene UNA Categoría y una Categoría tiene MUCHOS Productos.
+                b.HasOne("UsuariosAPI.Models.Categoria", "Categoria")
+                    .WithMany("Productos")
+                    .HasForeignKey("IdCategoria")
+                    // 'OnDelete(DeleteBehavior.Cascade)': Si se borra la categoría, se borran los productos asociados.
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.HasOne("UsuariosAPI.Models.Proveedor", "Proveedor")
-                        .WithMany("Productos")
-                        .HasForeignKey("IdProveedor")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                // Define la relación entre Producto y Proveedor.
+                b.HasOne("UsuariosAPI.Models.Proveedor", "Proveedor")
+                    .WithMany("Productos")
+                    .HasForeignKey("IdProveedor")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Categoria");
-
-                    b.Navigation("Proveedor");
-                });
+                // 'Navigation': Permite navegar entre objetos en C# (ej: miProducto.Categoria.Nombre).
+                b.Navigation("Categoria");
+                b.Navigation("Proveedor");
+            });
 
             modelBuilder.Entity("UsuariosAPI.Models.Categoria", b =>
-                {
-                    b.Navigation("Productos");
-                });
+            {
+                b.Navigation("Productos");
+            });
 
             modelBuilder.Entity("UsuariosAPI.Models.Proveedor", b =>
-                {
-                    b.Navigation("Productos");
-                });
+            {
+                b.Navigation("Productos");
+            });
 #pragma warning restore 612, 618
         }
     }
